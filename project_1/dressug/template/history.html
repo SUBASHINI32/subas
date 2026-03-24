@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}History - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="mb-5">
+            <i class="fas fa-history"></i> Suggestion History
+        </h1>
+        
+        {% if suggestions %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Outfit</th>
+                            <th>Occasion</th>
+                            <th>Weather</th>
+                            <th>Mood</th>
+                            <th>Date & Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for suggestion in suggestions %}
+                            <tr>
+                                <td>{{ suggestion.outfit.name }}</td>
+                                <td><span class="badge bg-info">{{ suggestion.get_occasion_display }}</span></td>
+                                <td><span class="badge bg-warning">{{ suggestion.weather }}</span></td>
+                                <td><span class="badge bg-success">{{ suggestion.get_mood_display }}</span></td>
+                                <td>{{ suggestion.suggested_at|date:"M d, Y H:i" }}</td>
+                                <td>
+                                    <a href="{% url 'outfit_details' suggestion.outfit.id %}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info" role="alert">
+                <h5>No History Yet</h5>
+                <p>You haven't received any outfit suggestions yet.</p>
+                <a href="{% url 'suggest' %}" class="btn btn-primary">
+                    <i class="fas fa-magic"></i> Get Your First Suggestion
+                </a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

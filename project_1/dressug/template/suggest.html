@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Get Outfit Suggestion - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="mb-5 text-center">
+            <i class="fas fa-magic"></i> Get Your Outfit Suggestion
+        </h1>
+        
+        <div class="row">
+            <div class="col-md-6 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="POST">
+                            {% csrf_token %}
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Occasion *</label>
+                                <select class="form-select" name="occasion" required>
+                                    <option value="">Select Occasion</option>
+                                    <option value="casual">Casual</option>
+                                    <option value="work">Work</option>
+                                    <option value="party">Party</option>
+                                    <option value="festival">Festival</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="traditional">Traditional</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Time of Day *</label>
+                                <select class="form-select" name="time_of_day" required>
+                                    <option value="">Select Time</option>
+                                    <option value="morning">Morning</option>
+                                    <option value="afternoon">Afternoon</option>
+                                    <option value="evening">Evening</option>
+                                    <option value="night">Night</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Weather *</label>
+                                <select class="form-select" name="weather" required>
+                                    <option value="">Select Weather</option>
+                                    <option value="hot">Hot/Sunny</option>
+                                    <option value="cold">Cold</option>
+                                    <option value="rainy">Rainy</option>
+                                    <option value="moderate">Moderate/Mild</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Your Mood *</label>
+                                <select class="form-select" name="mood" required>
+                                    <option value="">Select Mood</option>
+                                    <option value="happy">Happy 😊</option>
+                                    <option value="confident">Confident 💪</option>
+                                    <option value="relaxed">Relaxed 😌</option>
+                                    <option value="bold">Bold 🔥</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Current Outfit (optional)</label>
+                                <textarea class="form-control" name="current_outfit" rows="2" placeholder="What are you wearing now? e.g., Black jeans, White shirt"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control" name="location" value="{{ user.location|default:'' }}" placeholder="City name">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 btn-lg">
+                                <i class="fas fa-wand-magic-sparkles"></i> Get Suggestion
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

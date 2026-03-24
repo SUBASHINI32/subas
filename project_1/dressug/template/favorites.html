@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Favorites - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="mb-5">
+            <i class="fas fa-heart"></i> My Favorite Outfits
+        </h1>
+        
+        {% if favorites %}
+            <div class="outfit-grid">
+                {% for fav in favorites %}
+                    <div class="outfit-card">
+                        <div class="outfit-image">
+                            <span style="font-size: 3rem;">❤️</span>
+                        </div>
+                        <div class="outfit-content">
+                            <h5 class="outfit-name">{{ fav.outfit.name }}</h5>
+                            <p class="outfit-meta">
+                                <strong>Occasion:</strong> <span class="badge bg-info">{{ fav.outfit.get_occasion_display }}</span>
+                            </p>
+                            <p class="outfit-meta">
+                                <strong>Weather:</strong> <span class="badge bg-warning">{{ fav.outfit.get_weather_display }}</span>
+                            </p>
+                            <p class="outfit-meta small">Saved on {{ fav.saved_at|date:"M d, Y" }}</p>
+                            <div class="mt-3">
+                                <a href="{% url 'outfit_details' fav.outfit.id %}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <a href="{% url 'remove_favorite' fav.outfit.id %}" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i> Remove
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info" role="alert">
+                <h5>No Favorites Yet</h5>
+                <p>You haven't added any outfits to your favorites yet.</p>
+                <a href="{% url 'suggest' %}" class="btn btn-primary">
+                    <i class="fas fa-magic"></i> Get Outfit Suggestion
+                </a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

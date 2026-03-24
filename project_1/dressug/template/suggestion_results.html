@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Suggestion Results - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="mb-5 text-center">
+            <i class="fas fa-star"></i> Your Outfit Suggestions
+        </h1>
+        
+        {% if no_results %}
+            <div class="alert alert-warning" role="alert">
+                <h5>No Outfits Found</h5>
+                <p>Unfortunately, we don't have outfits matching your criteria. Try different options!</p>
+                <a href="{% url 'suggest' %}" class="btn btn-primary">Try Again</a>
+            </div>
+        {% else %}
+            <div class="outfit-grid">
+                {% for outfit in outfits %}
+                    <div class="outfit-card">
+                        <div class="outfit-image">
+                            <span style="font-size: 4rem;">👔</span>
+                        </div>
+                        <div class="outfit-content">
+                            <h5 class="outfit-name">{{ outfit.name }}</h5>
+                            <p class="outfit-meta">
+                                <strong>Occasion:</strong> <span class="badge bg-info">{{ outfit.get_occasion_display }}</span>
+                            </p>
+                            <p class="outfit-meta">
+                                <strong>Weather:</strong> <span class="badge bg-warning">{{ outfit.get_weather_display }}</span>
+                            </p>
+                            <p class="outfit-meta">
+                                <strong>Rating:</strong> ⭐ {{ outfit.rating|default:"Not rated" }}
+                            </p>
+                            <p class="outfit-meta small">{{ outfit.description }}</p>
+                            
+                            {% if outfit.accessories %}
+                                <p class="outfit-meta">
+                                    <strong>Accessories:</strong> {{ outfit.accessories }}
+                                </p>
+                            {% endif %}
+                            
+                            <div class="mt-3">
+                                <a href="{% url 'outfit_details' outfit.id %}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                                <a href="{% url 'add_favorite' outfit.id %}" class="btn btn-outline-danger btn-sm">
+                                    <i class="fas fa-heart"></i> Save
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="{% url 'suggest' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-redo"></i> Get More Suggestions
+                </a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

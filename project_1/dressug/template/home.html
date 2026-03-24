@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <div class="row mb-5">
+            <div class="col-md-8">
+                <h1 class="mb-3">
+                    <i class="fas fa-home"></i> Welcome back, {{ user.first_name }}!
+                </h1>
+                <p class="text-muted">Get ready to dress smart today</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="{% url 'suggest' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-magic"></i> Get Outfit Suggestion
+                </a>
+            </div>
+        </div>
+        
+        <!-- Announcements -->
+        {% if announcements %}
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="alert alert-info" role="alert">
+                        <h5 class="alert-heading"><i class="fas fa-bullhorn"></i> Latest Announcement</h5>
+                        {% for announcement in announcements|slice:":1" %}
+                            <p>{{ announcement.message }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        
+        <!-- Stats -->
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-fire fa-2x mb-3" style="color: var(--primary-color);"></i>
+                        <h5 class="card-title">Suggestions</h5>
+                        <p class="card-text h4">{{ recent_suggestions.count }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-heart fa-2x mb-3" style="color: #e74c3c;"></i>
+                        <h5 class="card-title">Favorites</h5>
+                        <p class="card-text h4">{{ favorites_count }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-user fa-2x mb-3" style="color: #3498db;"></i>
+                        <h5 class="card-title">Style</h5>
+                        <p class="card-text h4">{{ user.get_style_preference_display|default:"Casual" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'suggest' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-magic"></i> Get Suggestion
+                            </a>
+                            <a href="{% url 'quick_suggestion' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-question"></i> What Should I Wear Today?
+                            </a>
+                            <a href="{% url 'favorites' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-heart"></i> View Favorites
+                            </a>
+                            <a href="{% url 'history' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-history"></i> View History
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0"><i class="fas fa-info-circle"></i> Your Profile</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Age:</strong> {{ user.age|default:"Not specified" }}</p>
+                        <p><strong>Gender:</strong> {{ user.get_gender_display|default:"Not specified" }}</p>
+                        <p><strong>Location:</strong> {{ user.location|default:"Not specified" }}</p>
+                        <p><strong>Style:</strong> {{ user.get_style_preference_display }}</p>
+                        <a href="{% url 'profile' %}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Suggestions -->
+        {% if recent_suggestions %}
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="mb-4"><i class="fas fa-history"></i> Recent Suggestions</h3>
+                    <div class="list-group">
+                        {% for suggestion in recent_suggestions %}
+                            <a href="{% url 'outfit_details' suggestion.outfit.id %}" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <h5>{{ suggestion.outfit.name }}</h5>
+                                    <small class="text-muted">{{ suggestion.suggested_at|date:"M d, Y H:i" }}</small>
+                                </div>
+                                <p class="mb-1">{{ suggestion.outfit.description|truncatewords:20 }}</p>
+                                <small>
+                                    <span class="badge bg-info">{{ suggestion.occasion }}</span>
+                                    <span class="badge bg-warning">{{ suggestion.weather }}</span>
+                                    <span class="badge bg-success">{{ suggestion.mood }}</span>
+                                </small>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

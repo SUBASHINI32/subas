@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Color Palettes - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="mb-5"><i class="fas fa-palette"></i> Color Palettes</h1>
+        
+        <div class="mb-3">
+            <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#addPaletteForm">
+                <i class="fas fa-plus"></i> Add Palette
+            </button>
+        </div>
+        
+        <div class="collapse mb-4" id="addPaletteForm">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="add">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Season</label>
+                            <select class="form-select" name="season" required>
+                                <option>Select Season</option>
+                                <option value="spring">Spring</option>
+                                <option value="summer">Summer</option>
+                                <option value="autumn">Autumn</option>
+                                <option value="winter">Winter</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Colors (comma-separated hex codes)</label>
+                            <input type="text" class="form-control" name="colors" placeholder="#FF0000, #00FF00, #0000FF" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Palette</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for palette in palettes %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ palette.name }}</h5>
+                            <p class="text-muted">{{ palette.season | title }}</p>
+                            <div class="d-flex gap-2">
+                                {% for color in palette.colors|split:"," %}
+                                    <div style="width: 40px; height: 40px; background-color: {{ color }}; border-radius: 5px; border: 1px solid #ddd;"></div>
+                                {% endfor %}
+                            </div>
+                            <a href="{% url 'admin_delete_palette' palette.id %}" class="btn btn-sm btn-danger mt-3" onclick="return confirm('Delete this palette?');">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12"><p class="text-center">No color palettes yet</p></div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

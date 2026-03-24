@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Quick Suggestion - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="mb-5 text-center">
+            <i class="fas fa-wand-magic-sparkles"></i> Your Daily Outfit
+        </h1>
+        
+        {% if outfit %}
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="outfit-card">
+                        <div class="outfit-image">
+                            <span style="font-size: 4rem;">👔</span>
+                        </div>
+                        <div class="outfit-content">
+                            <h3 class="outfit-name">{{ outfit.name }}</h3>
+                            <p class="outfit-meta">{{ outfit.description }}</p>
+                            <div class="mt-4">
+                                <a href="{% url 'outfit_details' outfit.id %}" class="btn btn-primary w-100 mb-2">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                                <a href="{% url 'add_favorite' outfit.id %}" class="btn btn-outline-danger w-100">
+                                    <i class="fas fa-heart"></i> Add to Favorites
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

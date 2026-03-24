@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="card-title mb-0"><i class="fas fa-user"></i> My Profile</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" name="first_name" value="{{ user.first_name }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" name="last_name" value="{{ user.last_name }}">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" value="{{ user.email }}" disabled>
+                                <small class="text-muted">Email cannot be changed</small>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" class="form-control" name="age" value="{{ user.age|default:'' }}" min="13" max="100">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Gender</label>
+                                    <select class="form-select" name="gender">
+                                        <option value="M" {% if user.gender == 'M' %}selected{% endif %}>Male</option>
+                                        <option value="F" {% if user.gender == 'F' %}selected{% endif %}>Female</option>
+                                        <option value="O" {% if user.gender == 'O' %}selected{% endif %}>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control" name="location" value="{{ user.location|default:'' }}" placeholder="City, Country">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Style Preference</label>
+                                <select class="form-select" name="style_preference">
+                                    <option value="casual" {% if user.style_preference == 'casual' %}selected{% endif %}>Casual</option>
+                                    <option value="formal" {% if user.style_preference == 'formal' %}selected{% endif %}>Formal</option>
+                                    <option value="sporty" {% if user.style_preference == 'sporty' %}selected{% endif %}>Sporty</option>
+                                    <option value="traditional" {% if user.style_preference == 'traditional' %}selected{% endif %}>Traditional</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Profile Picture</label>
+                                <input type="file" class="form-control" name="profile_picture" accept="image/*">
+                                {% if user.profile_picture %}
+                                    <small class="text-muted">Current: <a href="{{ user.profile_picture.url }}">View</a></small>
+                                {% endif %}
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

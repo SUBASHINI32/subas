@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ outfit.name }} - Smart Outfit Advisor{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="outfit-image" style="height: 400px; font-size: 5rem;">
+                        👔
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="mb-4">{{ outfit.name }}</h2>
+                        
+                        <h5>Details</h5>
+                        <table class="table">
+                            <tr>
+                                <td><strong>Occasion:</strong></td>
+                                <td><span class="badge bg-info">{{ outfit.get_occasion_display }}</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Weather:</strong></td>
+                                <td><span class="badge bg-warning">{{ outfit.get_weather_display }}</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gender:</strong></td>
+                                <td>{{ outfit.get_gender_display }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rating:</strong></td>
+                                <td>⭐ {{ outfit.rating|default:"Not rated" }}</td>
+                            </tr>
+                        </table>
+                        
+                        {% if outfit.top %}
+                            <h5>Top</h5>
+                            <p>{{ outfit.top.name }} - {{ outfit.top.color }}</p>
+                        {% endif %}
+                        
+                        {% if outfit.bottom %}
+                            <h5>Bottom</h5>
+                            <p>{{ outfit.bottom.name }} - {{ outfit.bottom.color }}</p>
+                        {% endif %}
+                        
+                        {% if outfit.footwear %}
+                            <h5>Footwear</h5>
+                            <p>{{ outfit.footwear.name }} - {{ outfit.footwear.color }}</p>
+                        {% endif %}
+                        
+                        {% if outfit.accessories %}
+                            <h5>Accessories</h5>
+                            <p>{{ outfit.accessories }}</p>
+                        {% endif %}
+                        
+                        <h5>Description</h5>
+                        <p>{{ outfit.description }}</p>
+                        
+                        <div class="mt-4">
+                            {% if is_favorite %}
+                                <a href="{% url 'remove_favorite' outfit.id %}" class="btn btn-danger">
+                                    <i class="fas fa-heart"></i> Remove from Favorites
+                                </a>
+                            {% else %}
+                                <a href="{% url 'add_favorite' outfit.id %}" class="btn btn-outline-danger">
+                                    <i class="far fa-heart"></i> Add to Favorites
+                                </a>
+                            {% endif %}
+                            <a href="{% url 'suggest' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
